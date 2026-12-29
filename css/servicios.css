@@ -11,13 +11,7 @@
 .svc__frame video { opacity: 0; transition: opacity var(--dur) var(--ease-out); }
 .svc__frame video.is-active { opacity: 1; }
 .svc__frame .label { margin-top: var(--sp-12); }
-.svc__clip { display: none; }
-@media (max-width: 1023px) {
-  .svc .acc { grid-column: 1 / -1; }
-  .svc__frame { display: none; }
-  /* Sin sitio para el marco, cada servicio enseña su píldora al abrirse */
-  .svc__clip { --ratio: 4 / 5; display: block; max-width: 520px; margin-bottom: var(--sp-32); }
-}
+@media (max-width: 1023px) { .svc .acc { grid-column: 1 / -1; } .svc__frame { display: none; } }
 
 /* Página de un servicio: dos mitades */
 .svx { width: var(--w-wide); margin-inline: auto; }

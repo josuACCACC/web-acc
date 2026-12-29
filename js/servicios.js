@@ -22,38 +22,6 @@
     clearTimeout(timer);
     if (live && !hovered && !open && !reduced) timer = setTimeout(() => { idle = (idle + 1) % items.length; show(); }, 3200);
   };
-  /* En pantallas estrechas no hay marco: la píldora va dentro de su servicio, plegada con él */
-  const narrow = matchMedia('(max-width: 1023px)');
-  items.forEach((it, i) => {
-    const clip = document.createElement('div'), v = videos[i].cloneNode(true);
-    clip.className = 'media svc__clip';
-    clip.setAttribute('aria-hidden', 'true');
-    v.muted = true;
-    clip.append(v);
-    /* Arranca sola al abrir su servicio; se para al cerrarlo o al salir de la pantalla */
-    let near = false;
-    const play = () => { if (near && it.open && !reduced) v.play().catch(() => {}); else v.pause(); };
-    new IntersectionObserver(([e]) => { near = e.isIntersecting; play(); }, { rootMargin: '250px 0px' }).observe(clip);
-    it.addEventListener('toggle', () => { if (it.open && narrow.matches && !reduced) v.play().catch(() => {}); else v.pause(); });
-    it.querySelector('.acc__body').prepend(clip);
-    /* Al cerrarse el servicio de arriba, el pulsado no se mueve de su sitio */
-    it.querySelector('summary').addEventListener('click', e => {
-      if (!narrow.matches || it.open) return;
-      /* Dentro del propio toque: así arranca también con el ahorro de batería */
-      if (!reduced) v.play().catch(() => {});
-      const s = e.currentTarget, y = s.getBoundingClientRect().top, t0 = performance.now();
-      let stop = false;
-      const end = () => { stop = true; };
-      ['touchstart', 'wheel'].forEach(n => addEventListener(n, end, { once: true, passive: true }));
-      const hold = () => {
-        const d = s.getBoundingClientRect().top - y;
-        if (stop) return;
-        if (Math.abs(d) > 1) scrollTo({ top: scrollY + d, behavior: 'instant' });
-        if (performance.now() - t0 < 900) requestAnimationFrame(hold);
-      };
-      requestAnimationFrame(hold);
-    });
-  });
   items.forEach(it => {
     it.addEventListener('toggle', show);
     if (canHover) {
