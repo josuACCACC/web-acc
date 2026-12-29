@@ -82,6 +82,18 @@
   const still = frame.querySelector('canvas');
   const full = frame.querySelector('video');
 
+  // Al cruzar el corte móvil/escritorio cambia de versión (4:5 ↔ 16:9) por el mismo segundo
+  const reelSrc = () => (mobile.matches ? full.dataset.mobile : full.dataset.desktop);
+  const swap = (v, set) => {
+    const at = v.currentTime, playing = !v.paused;
+    v.addEventListener('loadedmetadata', () => { v.currentTime = at; if (playing) v.play().catch(() => {}); }, { once: true });
+    set(); v.load();
+  };
+  mobile.addEventListener('change', () => {
+    swap(mini, () => {});   // load() vuelve a elegir <source> según su media
+    if (full.getAttribute('src')) swap(full, () => { full.src = reelSrc(); });
+  });
+
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const tag = thumb.querySelector('.play-tag');
     thumb.addEventListener('pointermove', e => {
@@ -105,7 +117,7 @@
     // El fotograma actual cubre la espera mientras llega la versión en alta
     if (mini.videoWidth) { still.width = mini.videoWidth; still.height = mini.videoHeight; still.getContext('2d').drawImage(mini, 0, 0); }
     const at = mini.currentTime;
-    if (!full.src) full.src = mobile.matches ? full.dataset.mobile : full.dataset.desktop;
+    if (!full.getAttribute('src')) full.src = reelSrc();
     full.addEventListener('playing', () => full.classList.add('is-ready'), { once: true });
     const from = thumb.getBoundingClientRect();
     mini.pause(); dialog.showModal(); lock(true);
