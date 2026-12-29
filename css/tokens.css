@@ -1,0 +1,140 @@
+/* =========================================================================
+   ACC · 06 — TOKENS (fuente única)
+   Orden: color · tinta · tipografía · espacio · rejilla · cabecera · movimiento
+   Puntos de corte: móvil < 810 · tablet 810–1199 · escritorio ≥ 1200 · grande ≥ 1680
+
+   Capas: tokens < base < components < page. La posterior gana siempre, sin
+   subir especificidad. No escribir CSS fuera de una capa.
+   ========================================================================= */
+@layer tokens, base, components, page;
+
+@font-face { font-family: "Scto Grotesk A"; font-weight: 400; font-display: swap; src: url("../assets/fonts/SctoGroteskA-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Scto Grotesk A"; font-weight: 500 700; font-display: swap; src: url("../assets/fonts/SctoGroteskA-Medium.woff2") format("woff2"); }
+@font-face { font-family: "TRJN DaVinci Text"; font-weight: 100 900; font-display: swap; src: url("../assets/fonts/TRJNDaVinciText-Regular.woff2") format("woff2"); }
+
+/* Fondo y tinta se animan una sola vez, en <html>, y todo los hereda (js/tint.js) */
+@property --bg     { syntax: '<color>'; inherits: true; initial-value: #ebeae6; }
+@property --bg-top { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+@property --ink    { syntax: '<color>'; inherits: true; initial-value: #1b1b1c; }
+
+@layer tokens {
+  :root {
+    /* ---- 1 · Color: paleta ---------------------------------------------- */
+    --c-black:  #1b1b1c;
+    --c-white:  #ffffff;
+    --c-page:   #ebeae6;
+    --c-coral:  #ff5850;   /* marca: menú, CTA, newsletter */
+    --c-orange: #fe5e0c;
+    --c-yellow: #ffd650;
+    --c-green:  #64bf97;
+    --c-blue:   #4aaac7;
+    --c-sky:    #d6e7fc;
+    --c-lilac:  #ca9df1;
+    --c-pink:   #ffc2d2;
+    --c-cream:  #fdf5ef;
+    --c-navy:   #2b3e6e;   /* superficie oscura (tinta blanca) */
+    /* Pareja de cada tinte, para una pieza que va encima (Sectores, Nosotros) */
+    --c-orange-deep: var(--c-yellow);
+    --c-yellow-deep: var(--c-orange);
+    --c-green-deep:  var(--c-blue);
+    --c-blue-deep:   var(--c-sky);
+    --c-sky-deep:    var(--c-blue);
+    --c-lilac-deep:  var(--c-pink);
+    --c-pink-deep:   var(--c-coral);
+
+    /* ---- 2 · Tinta: lo que usan los componentes -------------------------
+       Nadie escribe --c-black para un texto: usa --ink y sus derivados, que se
+       invierten solos sobre una página oscura ([data-ink="light"]). */
+    --bg:       var(--page-tint, var(--c-page));
+    --bg-top:   var(--page-tint, var(--c-white));
+    --ink:      var(--c-black);
+    --veil:     rgb(255 255 255 / 0.72);                           /* controles sobre imagen */
+    --scrim:    rgb(27 27 28 / 0.4);                               /* velo sobre imagen con logo o texto */
+
+    /* ---- 3 · Tipografía --------------------------------------------------- */
+    --font: "Scto Grotesk A", Arial, sans-serif;
+    --font-display: "TRJN DaVinci Text", Georgia, serif;
+    /* Serif, de mayor a menor. hero > section > display en cualquier pantalla */
+    --fs-hero:    clamp(48px, min(9vw, 17svh), 156px);
+    --fs-page:    clamp(76px, 7.3vw, 156px);     /* titular de página interior */
+    --fs-section: clamp(34px, 5.4vw, 92px);      /* titular de sección, noticia, oferta */
+    --fs-display: clamp(30px, 3.45vw, 66px);     /* frases y citas */
+    /* Sans */
+    --fs-title-l: 48px;
+    --fs-title:   36px;
+    --fs-lead:    24px;
+    --fs-text:    21px;
+    --fs-ui:      20px;
+    --fs-body:    16px;
+    --fs-small:   15px;
+    --fs-label:   15px;    /* etiquetas en MAYÚSCULAS */
+    --fs-mini:    12px;    /* píldoras */
+    --track-serif: -0.04em;
+    --track-hl:    -0.05em;
+    --track-tight: -0.02em;
+    --track-ui:    -0.01em;
+    --track-caps:  0.03em;
+
+    /* ---- 4 · Espacio ------------------------------------------------------ */
+    --sp-4: 4px;   --sp-8: 8px;   --sp-12: 12px; --sp-16: 16px; --sp-20: 20px; --sp-24: 24px; --sp-32: 32px;
+    --sp-40: 40px; --sp-48: 48px; --sp-64: 64px; --sp-80: 80px; --sp-96: 96px; --sp-120: 120px;
+    --sec:      clamp(88px, 11vw, 200px);     /* entre secciones */
+    --sec-s:    clamp(56px, 7vw, 120px);      /* entre un bloque y su imagen */
+    --head-top: clamp(48px, 5.5vw, 104px);    /* filete → titular de sección */
+    --head-gap: clamp(56px, 6.5vw, 120px);    /* titular de sección → contenido */
+
+    /* ---- 5 · Rejilla: 12 columnas fluidas, sin ancho máximo ---------------- */
+    --pad: 40px;
+    --gap: 8px;
+    --cols: repeat(12, minmax(0, 1fr));
+    --w-read: min(100%, 860px);               /* columna de lectura */
+    --w-wide: min(100%, 1650px);              /* bloque ancho centrado */
+
+    /* ---- 6 · Cabecera ------------------------------------------------------ */
+    --nav-pad: clamp(16px, 4svh, 40px);
+    --nav-h: calc(46px + 2 * var(--nav-pad));
+
+    /* ---- 7 · Forma y movimiento -------------------------------------------- */
+    --pill: 999px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
+    --dur-fast: 0.25s;
+    --dur: 0.45s;
+    --dur-slow: 0.6s;
+    --dur-slower: 0.9s;
+
+    transition: --bg var(--dur) var(--ease-out), --bg-top var(--dur) var(--ease-out), --ink var(--dur) var(--ease-out);
+  }
+
+  /* Derivados de la tinta: se recalculan en toda superficie que fija su propia --ink */
+  :root, .menu, .footer, .lock {
+    --ink-soft: color-mix(in srgb, var(--ink) 74%, transparent);   /* texto secundario */
+    --ink-dim:  color-mix(in srgb, var(--ink) 40%, transparent);   /* resto de una lista mientras se señala un elemento */
+    --line:     color-mix(in srgb, var(--ink) 22%, transparent);   /* filetes */
+    --line-strong: color-mix(in srgb, var(--ink) 60%, transparent);/* bordes de campo (≥3:1) */
+    --fill:     color-mix(in srgb, var(--ink) 7%, transparent);    /* píldoras, medios mientras cargan */
+  }
+
+  /* Página teñida: el secundario sube a AA también sobre coral y naranja */
+  :root[style*="--page-tint"] { --ink-soft: color-mix(in srgb, var(--ink) 88%, transparent); }
+
+  /* Página oscura (negro, navy) */
+  :root[data-ink="light"] { --ink: var(--c-white); }
+
+  @media (min-width: 1680px) {
+    :root { --fs-title-l: 60px; --fs-title: 45px; --fs-lead: 30px; --fs-text: 24px; }
+  }
+  @media (max-width: 1199px) {
+    :root { --pad: 24px; --fs-title-l: 40px; --fs-title: 32px; --fs-ui: 18px; --fs-label: 13px; }
+  }
+  @media (max-width: 809px) {
+    :root {
+      --fs-hero: min(calc((100vw - 2 * var(--pad)) / 8.2), 9svh);   /* «comportamientos,» llena el ancho */
+      --fs-page: min(calc((100vw - 2 * var(--pad)) / 4.1), 130px);  /* «Proyectos» llena el ancho */
+      --fs-title-l: 30px; --fs-title: 26px; --fs-lead: 19px; --fs-text: 17px; --fs-ui: 16px; --fs-small: 14px; --fs-label: 12px; --fs-mini: 11px;
+      --nav-pad: 16px;
+      --nav-h: calc(44px + 2 * var(--nav-pad));
+    }
+  }
+}

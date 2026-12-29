@@ -1,0 +1,36 @@
+/* ACC 06 — CONTACTO: datos + formulario */
+@layer page {
+.contact { display: grid; grid-template-columns: var(--cols); gap: var(--sp-64) var(--gap); align-items: start; padding-bottom: var(--sec); }
+.contact__aside { grid-column: 1 / 6; position: sticky; top: 110px; }
+.contact__aside h2 { font-size: var(--fs-title-l); }
+.contact .facts { flex-direction: column; margin: var(--sp-64) 0; }
+.contact__social { display: flex; flex-wrap: wrap; gap: 0 var(--sp-24); }
+.contact__talent { max-width: 26em; font-size: var(--fs-ui); line-height: 1.4; color: var(--ink-soft); }
+.contact__talent .link-arrow { min-height: 0; color: var(--ink); vertical-align: bottom; }
+.form { grid-column: 7 / -1; display: grid; gap: var(--sp-40); }
+.field { display: grid; gap: var(--sp-4); }
+.field input, .field textarea { width: 100%; padding: var(--sp-12) 0; border: 0; border-bottom: 1px solid var(--line-strong); border-radius: 0; background: none; color: inherit; font: 500 var(--fs-text) / 1.4 var(--font); }
+.field textarea { min-height: 6.6em; resize: vertical; }
+.field ::placeholder { color: var(--ink-soft); opacity: 1; }
+.field :is(input, textarea):focus { border-bottom-color: var(--ink); box-shadow: 0 1px var(--ink); outline: none; }
+.field.is-invalid :is(input, textarea) { border-bottom: 2px solid var(--ink); }
+.field__error { padding-left: var(--sp-12); border-left: 2px solid var(--ink); font-weight: 500; }
+.req { color: var(--ink-soft); }
+.privacy { border-block: 1px solid var(--line); }
+.privacy summary { display: flex; justify-content: space-between; align-items: center; min-height: 64px; }
+.privacy summary .icon { font-size: 24px; transition: rotate var(--dur) var(--ease-out); }
+.privacy[open] summary .icon { rotate: 45deg; }
+.privacy dl { padding-bottom: var(--sp-24); }
+.privacy dl > div { display: grid; grid-template-columns: 9em 1fr; gap: 0 var(--sp-16); padding: var(--sp-8) 0; }
+.privacy dt { font-weight: 500; }
+.privacy dd { color: var(--ink-soft); }
+.privacy dd li { margin-top: 0.5em; padding-left: 1em; text-indent: -1em; }
+.privacy dd li::before { content: "— "; }
+.checks { display: grid; gap: var(--sp-20); }
+.check { display: grid; grid-template-columns: 24px 1fr; gap: var(--sp-16); cursor: pointer; }
+.check input { width: 24px; height: 24px; margin: 0; accent-color: var(--c-black); }
+.form__send { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-24) var(--sp-40); }
+.form__done { grid-column: 7 / -1; font-size: var(--fs-title-l); font-weight: 500; line-height: 1.1; letter-spacing: var(--track-tight); }
+@media (max-width: 1023px) { .contact__aside, .form, .form__done { grid-column: 1 / -1; position: static; } .contact .facts { flex-direction: row; margin: var(--sp-40) 0; } }
+@media (max-width: 809px) { .privacy dl > div { grid-template-columns: 1fr; } }
+}

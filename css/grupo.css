@@ -1,0 +1,27 @@
+/* ACC 06 — GRUPO ACC: índice de marcas · qué es · marcas (.acc) · clientes · cifras */
+@layer page {
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); margin: var(--sec-s) calc(-1 * var(--pad)) 0; }
+.tile { display: block; position: relative; }
+.tile .media { --ratio: 4 / 5; }
+.tile .media::after { content: ""; position: absolute; inset: 0; background: var(--scrim); }
+.tile > img { position: absolute; inset: 0; margin: auto; width: auto; height: clamp(20px, 1.8vw, 32px); max-width: 72%; object-fit: contain; filter: brightness(0) invert(1); }
+@media (max-width: 1199px) {
+  .tiles { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); padding-inline: var(--pad); scrollbar-width: none; }
+  .tiles li { flex: 0 0 clamp(230px, 34%, 340px); scroll-snap-align: start; }
+}
+.split { display: grid; grid-template-columns: var(--cols); gap: var(--sp-32) var(--gap); }
+.split > .label { grid-column: 1 / 5; padding-top: 0.6em; }
+.split > div { grid-column: 5 / 13; }
+.split .frase { max-width: none; text-align: left; }
+.split__cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-24); margin-top: var(--sp-48); font-size: var(--fs-text); line-height: 1.4; }
+.acc { margin-top: var(--sp-24); }
+.promises { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: var(--sec-s); }
+.promise { display: grid; grid-template-columns: 0.72fr 1fr; gap: var(--sp-24); padding: var(--sp-16); background: var(--c-cream); color: var(--c-black); }
+.promise .media { --ratio: 4 / 5; }
+.promise p { align-self: end; padding: 0 var(--sp-8) var(--sp-8) 0; font-size: var(--fs-title); line-height: 1.25; letter-spacing: var(--track-tight); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-48) var(--gap); margin-top: var(--sec-s); }
+.stats div { display: flex; flex-direction: column; gap: clamp(32px, 4vw, 72px); padding-top: var(--sp-16); border-top: 1px solid var(--line); }
+.stats dd { font-family: var(--font-display); font-size: clamp(48px, 6.2vw, 116px); line-height: 0.95; letter-spacing: var(--track-tight); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 1199px) { .split > .label, .split > div { grid-column: 1 / -1; } .promises { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 809px) { .split__cols, .promise { grid-template-columns: 1fr; } .promise .media { --ratio: 4 / 3; } }
+}

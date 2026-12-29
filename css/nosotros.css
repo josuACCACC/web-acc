@@ -1,0 +1,56 @@
+/* ACC 06 — NOSOTROS: índice · «Cambiar» · valores · grupo · personas · clientes */
+@layer page {
+.anchors { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--sp-20); margin: var(--sp-64) 0 var(--sec-s); }
+.anchors a { padding: var(--sp-12) 0; font-size: var(--fs-ui); font-weight: 500; line-height: 1.2; text-decoration: underline transparent 1.5px; text-underline-offset: 5px; transition: text-decoration-color var(--dur-fast); }
+.anchors a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+
+/* Cambiar: el mensaje entero de un vistazo */
+.change { text-align: center; }
+.change h2 { max-width: 15em; margin-inline: auto; font-family: var(--font-display); font-size: var(--fs-section); line-height: 1.08; letter-spacing: var(--track-serif); text-wrap: balance; }
+.change p { max-width: 38em; margin: var(--sp-32) auto 0; font-size: var(--fs-text); line-height: 1.4; text-wrap: pretty; }
+
+/* Valores: díptico que alterna de lado; la foto pequeña baja con el scroll */
+.values { display: grid; gap: var(--sec); width: min(100%, 1400px); margin: var(--sec-s) auto 0; }
+.value { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: var(--sp-32) clamp(32px, 5vw, 96px); }
+.value h3 { font-family: var(--font-display); font-size: var(--fs-display); line-height: 1.1; text-wrap: balance; }
+.value p { max-width: 28em; margin-top: var(--sp-24); font-size: var(--fs-text); line-height: 1.35; text-wrap: pretty; }
+.value__media { display: grid; grid-template-columns: 1fr 2fr; gap: var(--gap); align-items: start; }
+.value__media .media:first-child { --ratio: 4 / 5; }
+.value__media .media:last-child { --ratio: 1; }
+@media (min-width: 810px) { .value:nth-child(even) > :first-child { order: 1; } .value:nth-child(even) .media:last-child { order: -1; } .value:nth-child(even) .value__media { grid-template-columns: 2fr 1fr; } .value:nth-child(even) { grid-template-columns: 1.05fr 1fr; } }
+@media (max-width: 809px) { .value { grid-template-columns: 1fr; } .values { gap: var(--sp-80); } }
+
+.group { width: var(--w-wide); margin-inline: auto; }
+.group__lead { width: min(100%, 44em); margin: 0 0 var(--sp-80) auto; font-size: var(--fs-text); font-weight: 500; line-height: 1.35; text-wrap: pretty; }
+
+.team { margin-top: var(--sec-s); text-align: center; }
+.team li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px var(--sp-20); padding: var(--sp-12) 0; font-weight: 500; line-height: 1.2; letter-spacing: var(--track-ui); transition: color var(--dur) var(--ease-out); }
+.team__name { font-size: var(--fs-lead); }
+.team__role { font-size: var(--fs-ui); color: var(--ink-soft); }
+.team img { display: none; }
+.team.is-active li:not(.is-on), .team.is-active li:not(.is-on) .team__role { color: var(--ink-dim); }
+.team .is-on .team__name { text-decoration: underline 0.06em; text-underline-offset: 0.14em; }
+@media (max-width: 1023px), (hover: none) {
+  .team { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-32) var(--gap); }
+  .team li { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: var(--sp-4); padding: 0; text-align: left; }
+  .team img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; margin-bottom: var(--sp-8); }
+  .team__role { font-size: var(--fs-small); }
+}
+
+/* Dato sobre «cuánto dura»: la tarjeta es el gráfico, el bloque negro ocupa el 60 % */
+.hl__gif--stat { display: grid; grid-template-columns: 60% 40%; width: max(7.6em, 280px); aspect-ratio: 5 / 2; background: var(--c-pink); color: var(--c-black); text-align: left; white-space: normal; letter-spacing: 0; }
+.hl__gif--stat b { display: grid; place-items: center; background: var(--c-black); color: var(--c-white); font: 400 2em / 1 var(--font-display); letter-spacing: var(--track-serif); white-space: nowrap; }
+.hl__gif--stat span { align-self: end; padding: 0.8em; font-size: max(0.29em, 13px); font-weight: 500; line-height: 1.2; text-wrap: pretty; }
+@media (max-width: 809px) { .hl__gif--stat { width: 240px; aspect-ratio: 2 / 1; } .hl__gif--stat b { font-size: 1.6em; } .hl__gif--stat span { padding: 8px; } }
+
+/* Clientes: rejilla que va cambiando (js/nosotros.js); sin js se ven todos */
+/* Clientes: dos filas (tres en tablet y móvil) que van cambiando (js/nosotros.js); sin js se ven todos */
+.clients { --cols-n: 8; display: flex; flex-wrap: wrap; justify-content: center; margin-top: var(--sec-s); }
+.clients li { position: relative; display: grid; flex: 0 0 calc(100% / var(--cols-n)); height: clamp(96px, 9vw, 180px); overflow: hidden; }
+.clients li > * { grid-area: 1 / 1; place-self: center; max-width: 72%; }
+.clients img { width: auto; height: auto; max-height: 46%; object-fit: contain; filter: brightness(0); }
+.clients span { text-align: center; overflow-wrap: anywhere; font-size: clamp(12px, 1.05vw, 20px); font-weight: 500; letter-spacing: var(--track-caps); text-transform: uppercase; }
+@media (min-width: 1200px) { .js .clients li:nth-child(n + 17) { display: none; } }
+@media (max-width: 1199px) { .clients { --cols-n: 4; } .js .clients li:nth-child(n + 13) { display: none; } }
+@media (max-width: 809px) { .clients { --cols-n: 3; } .js .clients li:nth-child(n + 10) { display: none; } .clients span { font-size: 12px; } }
+}

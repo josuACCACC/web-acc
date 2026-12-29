@@ -1,0 +1,871 @@
+{
+  "sectors": [
+    {
+      "id": "alimentacion",
+      "name": "Alimentación",
+      "color": "yellow",
+      "href": "./proyectos.html?vista=index#sector-alimentacion"
+    },
+    {
+      "id": "retail",
+      "name": "Retail",
+      "color": "lilac",
+      "href": "./proyectos.html?vista=index#sector-retail"
+    },
+    {
+      "id": "deporte",
+      "name": "Deporte",
+      "color": "sky",
+      "href": "./proyectos.html?vista=index#sector-deporte"
+    },
+    {
+      "id": "educacion",
+      "name": "Educación",
+      "color": "green",
+      "href": "./proyectos.html?vista=index#sector-educacion"
+    },
+    {
+      "id": "cultura",
+      "name": "Cultura",
+      "color": "orange",
+      "href": "./proyectos.html?vista=index#sector-cultura"
+    },
+    {
+      "id": "moda",
+      "name": "Moda",
+      "color": "pink",
+      "href": "./proyectos.html?vista=index#sector-moda"
+    },
+    {
+      "id": "industria",
+      "name": "Industria",
+      "color": "blue",
+      "href": "./proyectos.html?vista=index#sector-industria"
+    },
+    {
+      "id": "turismo",
+      "name": "Turismo",
+      "color": "yellow",
+      "href": "./proyectos.html?vista=index#sector-turismo"
+    },
+    {
+      "id": "ciencia-tecnologia",
+      "name": "Ciencia y tecnología",
+      "color": "lilac",
+      "href": "./proyectos.html?vista=index#sector-ciencia-tecnologia"
+    },
+    {
+      "id": "servicios",
+      "name": "Servicios",
+      "color": "green",
+      "href": "./nosotros.html#clientes"
+    }
+  ],
+  "clients": [
+    {
+      "id": "san-miguel",
+      "name": "San Miguel",
+      "sector": "alimentacion",
+      "logo": "san-miguel.svg",
+      "source": "Planteamiento ACC"
+    },
+    {
+      "id": "athletic-club",
+      "name": "Athletic Club",
+      "sector": "deporte",
+      "logo": "athletic-club.svg",
+      "source": "Planteamiento ACC"
+    },
+    {
+      "id": "euskadiko-orkestra",
+      "name": "Euskadiko Orkestra",
+      "sector": "cultura",
+      "logo": "euskadiko-orkestra.svg",
+      "source": "Planteamiento ACC"
+    },
+    {
+      "id": "pernod-ricard",
+      "name": "Pernod Ricard",
+      "sector": "alimentacion",
+      "logo": "pernod-ricard.svg",
+      "source": "Planteamiento ACC"
+    },
+    {
+      "id": "palacios",
+      "name": "Palacios",
+      "sector": "alimentacion",
+      "logo": "palacios.svg",
+      "source": "Planteamiento ACC"
+    },
+    {
+      "id": "donostia-turismoa",
+      "name": "Donostia San Sebastián Turismoa",
+      "sector": "turismo",
+      "logo": "donostia-turismoa.svg",
+      "source": "Planteamiento ACC"
+    },
+    {
+      "id": "sd-eibar",
+      "name": "SD Eibar",
+      "sector": "deporte",
+      "logo": "sd-eibar.svg",
+      "source": "Planteamiento ACC"
+    },
+    {
+      "id": "ikerbasque",
+      "name": "Ikerbasque",
+      "sector": "ciencia-tecnologia",
+      "logo": "ikerbasque.svg",
+      "source": "Planteamiento ACC"
+    },
+    {
+      "id": "upv-ehu",
+      "name": "UPV/EHU",
+      "sector": "educacion",
+      "logo": "upv-ehu.svg",
+      "source": "Planteamiento ACC"
+    },
+    {
+      "id": "tuc-tuc",
+      "name": "Tuc Tuc",
+      "sector": "moda",
+      "logo": "tuc-tuc.svg",
+      "source": "Planteamiento ACC"
+    },
+    {
+      "id": "gh-cranes",
+      "name": "GH Cranes & Components",
+      "sector": "industria",
+      "logo": "gh-cranes.svg",
+      "source": "Planteamiento ACC"
+    },
+    {
+      "id": "timac",
+      "name": "Timac Agro",
+      "sector": "industria",
+      "logo": "timac.svg",
+      "source": "Planteamiento ACC"
+    },
+    {
+      "id": "bm",
+      "name": "BM Supermercados",
+      "sector": "retail",
+      "logo": "bm.svg",
+      "source": "Planteamiento ACC"
+    },
+    {
+      "id": "san-martin-merkatua",
+      "name": "San Martin Merkatua",
+      "sector": "retail",
+      "logo": "san-martin-merkatua.svg",
+      "source": "Planteamiento ACC"
+    },
+    {
+      "id": "elaienea",
+      "name": "Elaienea",
+      "sector": "educacion",
+      "logo": "elaienea.svg",
+      "source": "Planteamiento ACC"
+    },
+    {
+      "id": "muriel-wines",
+      "name": "Muriel Wines",
+      "sector": "alimentacion",
+      "logo": "muriel-wines.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "revolugreen",
+      "name": "RevoluGreen!",
+      "sector": "alimentacion",
+      "logo": "revolugreen.svg",
+      "source": "Planteamiento ACC"
+    },
+    {
+      "id": "uik",
+      "name": "UIK",
+      "sector": "educacion",
+      "logo": "uik.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "turismo-lanzarote",
+      "name": "Turismo Lanzarote",
+      "sector": "turismo",
+      "logo": "turismo-lanzarote.png",
+      "source": "Credenciales ACC · image875.png"
+    },
+    {
+      "id": "basquetour",
+      "name": "Basquetour",
+      "sector": "turismo",
+      "logo": "basquetour.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "nanogune",
+      "name": "CIC nanoGUNE",
+      "sector": "ciencia-tecnologia",
+      "logo": "nanogune.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "basque-quantum",
+      "name": "Basque Quantum",
+      "sector": "ciencia-tecnologia",
+      "logo": "basque-quantum.svg",
+      "source": "https://www.basquequantum.eus/"
+    },
+    {
+      "id": "viralgen",
+      "name": "Viralgen",
+      "sector": "ciencia-tecnologia",
+      "logo": "viralgen.png",
+      "source": "https://viralgen.com/hubfs/Logo/Viralgen_logo_white_v2.png"
+    },
+    {
+      "id": "mahou-san-miguel",
+      "name": "Mahou San Miguel",
+      "sector": "alimentacion",
+      "logo": "mahou-san-miguel.svg",
+      "source": "https://www.mahou-sanmiguel.com/imgs/logo-mahou-san-miguel.svg"
+    },
+    {
+      "id": "mahou",
+      "name": "Mahou",
+      "sector": "alimentacion",
+      "logo": "mahou.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "cervezas-alhambra",
+      "name": "Cervezas Alhambra",
+      "sector": "alimentacion",
+      "logo": "cervezas-alhambra.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "la-salve",
+      "name": "La Salve",
+      "sector": "alimentacion",
+      "logo": "la-salve.png",
+      "source": "Credenciales ACC · diapositiva 21"
+    },
+    {
+      "id": "brutus",
+      "name": "Brutus",
+      "sector": "alimentacion",
+      "logo": "brutus.png",
+      "source": "Credenciales ACC · image163.jpeg"
+    },
+    {
+      "id": "conde-de-los-andes",
+      "name": "Conde de los Andes",
+      "sector": "alimentacion",
+      "logo": "conde-de-los-andes.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "luis-alegre",
+      "name": "Bodegas Luis Alegre",
+      "sector": "alimentacion",
+      "logo": "luis-alegre.png",
+      "source": "Credenciales ACC · diapositiva 21"
+    },
+    {
+      "id": "refeel",
+      "name": "Refeel",
+      "sector": "alimentacion",
+      "logo": "refeel.png",
+      "source": "Credenciales ACC · image192.png"
+    },
+    {
+      "id": "los-cachis",
+      "name": "Los Cachis",
+      "sector": "alimentacion",
+      "logo": "los-cachis.png",
+      "source": "Credenciales ACC · image117.png"
+    },
+    {
+      "id": "solan-de-cabras",
+      "name": "Solán de Cabras",
+      "sector": "alimentacion",
+      "logo": "solan-de-cabras.png",
+      "source": "Credenciales ACC · image104.jpeg"
+    },
+    {
+      "id": "la-mezquita",
+      "name": "La Mezquita",
+      "sector": "alimentacion",
+      "logo": "la-mezquita.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "grimbergen",
+      "name": "Grimbergen",
+      "sector": "alimentacion",
+      "logo": "grimbergen.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "magna",
+      "name": "Magna de San Miguel",
+      "sector": "alimentacion",
+      "logo": "magna.svg",
+      "source": "https://www.cervezasmagna.com/wp-content/themes/magna/img/logo-magna.svg"
+    },
+    {
+      "id": "petritegi",
+      "name": "Petritegi",
+      "sector": "alimentacion",
+      "logo": "petritegi.png",
+      "source": "Credenciales ACC · image464.png"
+    },
+    {
+      "id": "azpilicueta",
+      "name": "Azpilicueta",
+      "sector": "alimentacion",
+      "logo": "azpilicueta.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "garcia-baquero",
+      "name": "García Baquero",
+      "sector": "alimentacion",
+      "logo": "garcia-baquero.png",
+      "source": "https://www.garciabaquero.com/wp-content/uploads/2020/08/Logo.png"
+    },
+    {
+      "id": "kaiku",
+      "name": "Kaiku",
+      "sector": "alimentacion",
+      "logo": "kaiku.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "kaikucol",
+      "name": "Kaikucol",
+      "sector": "alimentacion",
+      "logo": null,
+      "source": "Credenciales ACC · diapositiva 163"
+    },
+    {
+      "id": "okin",
+      "name": "Okin",
+      "sector": "alimentacion",
+      "logo": "okin.png",
+      "source": "Credenciales ACC · image573.png"
+    },
+    {
+      "id": "3-claveles",
+      "name": "3 Claveles",
+      "sector": "retail",
+      "logo": "3-claveles.svg",
+      "source": "https://3claveles.com/img/logo-1770969948.svg"
+    },
+    {
+      "id": "massada",
+      "name": "Massada",
+      "sector": "retail",
+      "logo": "massada.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "habitare",
+      "name": "Habitare",
+      "sector": "retail",
+      "logo": "habitare.png",
+      "source": "Credenciales ACC · image901.png"
+    },
+    {
+      "id": "perfumeria-urbieta",
+      "name": "Perfumería Urbieta",
+      "sector": "retail",
+      "logo": "perfumeria-urbieta.png",
+      "source": "Credenciales ACC · image889.png"
+    },
+    {
+      "id": "pinpi",
+      "name": "Pinpi",
+      "sector": "retail",
+      "logo": "pinpi.png",
+      "source": "Credenciales ACC · image906.jpeg"
+    },
+    {
+      "id": "kirolbet",
+      "name": "Kirolbet",
+      "sector": "deporte",
+      "logo": "kirolbet.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "donosti-cup",
+      "name": "Donosti Cup",
+      "sector": "deporte",
+      "logo": "donosti-cup.png",
+      "source": "https://www.donosticup.com/sites/default/files/logo_donosti_cup_by_chutapp_0.png"
+    },
+    {
+      "id": "musika-bulegoa",
+      "name": "Musika Bulegoa",
+      "sector": "cultura",
+      "logo": "musika-bulegoa.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "fundacion-mahou-san-miguel",
+      "name": "Fundación Mahou San Miguel",
+      "sector": "cultura",
+      "logo": "fundacion-mahou-san-miguel.svg",
+      "source": "https://www.fundacionmahousanmiguel.com/themes/custom/acc/logo.svg"
+    },
+    {
+      "id": "calzados-ayestaran",
+      "name": "Calzados Ayestarán",
+      "sector": "moda",
+      "logo": "calzados-ayestaran.png",
+      "source": "Credenciales ACC · image372.jpeg"
+    },
+    {
+      "id": "sketch-concept",
+      "name": "Sketch Concept",
+      "sector": "moda",
+      "logo": "sketch-concept.png",
+      "source": "Credenciales ACC · image877.png"
+    },
+    {
+      "id": "ory",
+      "name": "ORY",
+      "sector": "moda",
+      "logo": "ory.png",
+      "source": "Credenciales ACC · image885.png"
+    },
+    {
+      "id": "avia",
+      "name": "AVIA",
+      "sector": "industria",
+      "logo": "avia.png",
+      "source": "https://www.aviaenergias.es/sites/default/files/logo_avia_energias.png"
+    },
+    {
+      "id": "lacunza",
+      "name": "Lacunza",
+      "sector": "industria",
+      "logo": "lacunza.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "krean",
+      "name": "Krean",
+      "sector": "industria",
+      "logo": "krean.svg",
+      "source": "https://www.krean.com/themes/custom/krean/images/logo-pie.svg"
+    },
+    {
+      "id": "fabrika",
+      "name": "Fabrika",
+      "sector": "industria",
+      "logo": "fabrika.svg",
+      "source": "https://fabrika.eus/themes/custom/acc_corporative/logo.svg"
+    },
+    {
+      "id": "adegi",
+      "name": "Adegi",
+      "sector": "industria",
+      "logo": "adegi.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "sercobe",
+      "name": "Sercobe",
+      "sector": "industria",
+      "logo": "sercobe.svg",
+      "source": "https://www.sercobe.es/themes/custom/acc_corporative/logo.svg"
+    },
+    {
+      "id": "glavista",
+      "name": "Glavista",
+      "sector": "industria",
+      "logo": "glavista.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "otua",
+      "name": "Otua",
+      "sector": "industria",
+      "logo": "otua.svg",
+      "source": "https://grupo-otua.com/"
+    },
+    {
+      "id": "wisco",
+      "name": "Wisco",
+      "sector": "industria",
+      "logo": "wisco.png",
+      "source": "Credenciales ACC · image596.jpeg"
+    },
+    {
+      "id": "orbinox",
+      "name": "Orbinox",
+      "sector": "industria",
+      "logo": "orbinox.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "ingeteam",
+      "name": "Ingeteam",
+      "sector": "industria",
+      "logo": "ingeteam.png",
+      "source": "Credenciales ACC · image867.png"
+    },
+    {
+      "id": "clickgasoil",
+      "name": "Click Gasoil",
+      "sector": "industria",
+      "logo": "clickgasoil.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "banderas-puerta-de-hierro",
+      "name": "Banderas Puerta de Hierro",
+      "sector": "industria",
+      "logo": "banderas-puerta-de-hierro.png",
+      "source": "Credenciales ACC · image882.png"
+    },
+    {
+      "id": "az3oeno",
+      "name": "AZ3 Oeno",
+      "sector": "industria",
+      "logo": "az3oeno.svg",
+      "source": "https://www.az3oeno.com/themes/custom/acc_corporative/logo.svg"
+    },
+    {
+      "id": "inpesca",
+      "name": "Inpesca",
+      "sector": "industria",
+      "logo": "inpesca.svg",
+      "source": "https://www.inpesca.com/themes/custom/acc_corporative/images/logo-color.svg"
+    },
+    {
+      "id": "orloga",
+      "name": "Orloga",
+      "sector": "industria",
+      "logo": "orloga.png",
+      "source": "Credenciales ACC · image916.png"
+    },
+    {
+      "id": "diputacion-gipuzkoa",
+      "name": "Diputación Foral de Gipuzkoa",
+      "sector": "turismo",
+      "logo": "diputacion-gipuzkoa.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "hotel-villa-favorita",
+      "name": "Hotel Villa Favorita",
+      "sector": "turismo",
+      "logo": "hotel-villa-favorita.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "plea",
+      "name": "PLEA Beach House",
+      "sector": "turismo",
+      "logo": "plea.png",
+      "source": "https://www.plea.es/sites/default/files/logo.png"
+    },
+    {
+      "id": "palacio-arozteguia",
+      "name": "Palacio de Arozteguia",
+      "sector": "turismo",
+      "logo": "palacio-arozteguia.png",
+      "source": "Credenciales ACC · image846.jpeg"
+    },
+    {
+      "id": "sagardoa-route",
+      "name": "Sagardoa Route",
+      "sector": "turismo",
+      "logo": "sagardoa-route.png",
+      "source": "Credenciales ACC · image908.png"
+    },
+    {
+      "id": "spri",
+      "name": "SPRI",
+      "sector": "ciencia-tecnologia",
+      "logo": "spri.png",
+      "source": "https://www.irekia.euskadi.eus/uploads/cover_photos/24110/n770/spri_12.jpg"
+    },
+    {
+      "id": "p4q",
+      "name": "P4Q",
+      "sector": "ciencia-tecnologia",
+      "logo": "p4q.png",
+      "source": "Credenciales ACC · image601.jpeg"
+    },
+    {
+      "id": "biobizkaia",
+      "name": "BioBizkaia",
+      "sector": "ciencia-tecnologia",
+      "logo": "biobizkaia.png",
+      "source": "Credenciales ACC · image797.png"
+    },
+    {
+      "id": "cita-alzheimer",
+      "name": "CITA Alzheimer",
+      "sector": "ciencia-tecnologia",
+      "logo": "cita-alzheimer.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "adinberri",
+      "name": "Adinberri",
+      "sector": "ciencia-tecnologia",
+      "logo": "adinberri.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "zuatzu",
+      "name": "Zuatzu",
+      "sector": "ciencia-tecnologia",
+      "logo": "zuatzu.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "ies-medical",
+      "name": "IES Medical",
+      "sector": "ciencia-tecnologia",
+      "logo": "ies-medical.svg",
+      "source": "https://shop.iesmedical.org/img/logo-pie.svg"
+    },
+    {
+      "id": "dinteco",
+      "name": "Dinteco",
+      "sector": "ciencia-tecnologia",
+      "logo": "dinteco.png",
+      "source": "https://dinteco.com/assets/img/logo-mark.png"
+    },
+    {
+      "id": "oroi",
+      "name": "Oroi",
+      "sector": "ciencia-tecnologia",
+      "logo": "oroi.png",
+      "source": "https://oroi.info/themes/custom/acc_corporative/logo.png"
+    },
+    {
+      "id": "matia-fundazioa",
+      "name": "Matia Fundazioa",
+      "sector": "ciencia-tecnologia",
+      "logo": "matia-fundazioa.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "batuz",
+      "name": "Batuz · Emaús Fundación Social",
+      "sector": "servicios",
+      "logo": "batuz.png",
+      "source": "Credenciales ACC · image281.png"
+    },
+    {
+      "id": "ipresa",
+      "name": "Ipresa",
+      "sector": "servicios",
+      "logo": "ipresa.svg",
+      "source": "https://www.acc.com.es/es/clientes"
+    },
+    {
+      "id": "campo-viejo",
+      "name": "Campo Viejo",
+      "sector": "alimentacion",
+      "logo": "campo-viejo.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/campo-viejo.svg"
+    },
+    {
+      "id": "ysios",
+      "name": "Ysios",
+      "sector": "alimentacion",
+      "logo": "ysios.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/ysios.svg"
+    },
+    {
+      "id": "tarsus",
+      "name": "Tarsus",
+      "sector": "alimentacion",
+      "logo": "tarsus.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/tarsus.svg"
+    },
+    {
+      "id": "amaiketako",
+      "name": "Amaiketako",
+      "sector": "alimentacion",
+      "logo": "amaiketako.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/amaiketako.svg"
+    },
+    {
+      "id": "gipuzkoa-sagardogileen-elkartea",
+      "name": "Gipuzkoako Sagardogileen Elkartea",
+      "sector": "alimentacion",
+      "logo": "gipuzkoa-sagardogileen-elkartea.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/gipuzkoa-sagardogileen-elkartea.svg"
+    },
+    {
+      "id": "fundacion-kutxa",
+      "name": "Fundación Kutxa",
+      "sector": "cultura",
+      "logo": "fundacion-kutxa.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/kutxa.svg"
+    },
+    {
+      "id": "euskampus",
+      "name": "Euskampus",
+      "sector": "educacion",
+      "logo": "euskampus.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/euskampus.svg"
+    },
+    {
+      "id": "4gune",
+      "name": "4GUNE",
+      "sector": "educacion",
+      "logo": "4gune.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/4gune.svg"
+    },
+    {
+      "id": "ksigune",
+      "name": "ksiGUNE",
+      "sector": "educacion",
+      "logo": "ksigune.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/ksigune.svg"
+    },
+    {
+      "id": "lander-simulation",
+      "name": "Lander Simulation",
+      "sector": "industria",
+      "logo": "lander-simulation.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/lander-simulation.svg"
+    },
+    {
+      "id": "alteyco",
+      "name": "Alteyco",
+      "sector": "industria",
+      "logo": "alteyco.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/alteyco.svg"
+    },
+    {
+      "id": "plasticos-castro",
+      "name": "Plásticos Castro",
+      "sector": "industria",
+      "logo": "plasticos-castro.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/castro.svg"
+    },
+    {
+      "id": "alcorta",
+      "name": "Alcorta",
+      "sector": "industria",
+      "logo": "alcorta.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/alcorta.svg"
+    },
+    {
+      "id": "consulmar",
+      "name": "Consulmar",
+      "sector": "industria",
+      "logo": "consulmar.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/consulmar.svg"
+    },
+    {
+      "id": "sintemar",
+      "name": "Sintemar",
+      "sector": "industria",
+      "logo": "sintemar.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/sintemar.svg"
+    },
+    {
+      "id": "burdinberri",
+      "name": "Burdinberri",
+      "sector": "industria",
+      "logo": "burdinberri.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/burdinberri.svg"
+    },
+    {
+      "id": "orsa",
+      "name": "ORSA",
+      "sector": "industria",
+      "logo": "orsa.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/orsa.svg"
+    },
+    {
+      "id": "eurotec",
+      "name": "Eurotec",
+      "sector": "industria",
+      "logo": "eurotec.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/eurotec.svg"
+    },
+    {
+      "id": "quiser",
+      "name": "Quiser",
+      "sector": "industria",
+      "logo": "quiser.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/quiser.svg"
+    },
+    {
+      "id": "agme",
+      "name": "AGME",
+      "sector": "industria",
+      "logo": "agme.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/agme.svg"
+    },
+    {
+      "id": "launik",
+      "name": "Launik",
+      "sector": "industria",
+      "logo": "launik.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/launik.svg"
+    },
+    {
+      "id": "iam",
+      "name": "IAM",
+      "sector": "industria",
+      "logo": "iam.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/iam.svg"
+    },
+    {
+      "id": "fotonika",
+      "name": "Fotonika",
+      "sector": "ciencia-tecnologia",
+      "logo": "fotonika.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/fotonika.svg"
+    },
+    {
+      "id": "bcbl",
+      "name": "BCBL",
+      "sector": "ciencia-tecnologia",
+      "logo": "bcbl.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/bcbl.svg"
+    },
+    {
+      "id": "bcam",
+      "name": "BCAM",
+      "sector": "ciencia-tecnologia",
+      "logo": "bcam.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/bcam.svg"
+    },
+    {
+      "id": "bc3",
+      "name": "BC3",
+      "sector": "ciencia-tecnologia",
+      "logo": "bc3.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/bc3.svg"
+    },
+    {
+      "id": "biofisika",
+      "name": "Instituto Biofisika",
+      "sector": "ciencia-tecnologia",
+      "logo": "biofisika.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/biofisika.svg"
+    },
+    {
+      "id": "atzegi",
+      "name": "Atzegi",
+      "sector": "servicios",
+      "logo": "atzegi.svg",
+      "source": "https://www.acc.com.es/sites/default/files/2021-04/atzegi.svg"
+    }
+  ]
+}

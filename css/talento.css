@@ -1,0 +1,49 @@
+/* ACC 06 — TALENTO (talento.html) y ofertas (oferta-*.html) */
+@layer page {
+.wide-photo { --ratio: 16 / 7; margin: var(--sec-s) var(--pad) 0; }
+.wide-photo > img { object-position: 50% 58%; }
+@media (max-width: 809px) { .wide-photo { --ratio: 4 / 5; } }
+
+/* Qué debes saber: zigzag, foto y texto cambian de lado en cada idea */
+.zigzag { display: grid; gap: clamp(48px, 5vw, 112px); width: min(100%, 1180px); margin-inline: auto; }
+.zigzag__row { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--sp-20) clamp(32px, 6vw, 144px); }
+.zigzag .media { --ratio: 4 / 3; }
+.zigzag .media img { object-position: 50% var(--y, 50%); }
+.zigzag h3 { font-family: var(--font-display); font-size: var(--fs-display); line-height: 1.1; letter-spacing: var(--track-serif); text-wrap: balance; }
+.zigzag p { max-width: 26em; margin-top: var(--sp-16); font-size: var(--fs-text); line-height: 1.4; text-wrap: pretty; }
+@media (min-width: 1680px) { .zigzag { width: min(100%, 1560px); } }
+@media (min-width: 810px) { .zigzag__row:nth-child(even) .media { order: 1; } }
+@media (max-width: 809px) { .zigzag__row { grid-template-columns: 1fr; } }
+
+.rows { border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: var(--cols); gap: var(--sp-12) var(--gap); align-items: baseline; padding: var(--sp-32) 0; border-top: 1px solid var(--line); text-decoration: none; transition: color var(--dur) var(--ease-out); }
+.row__n { grid-column: 1; color: var(--ink-soft); }
+/* Oferta: la fila entera enlaza */
+.jobs { width: min(100%, 1100px); margin-inline: auto; }
+.jobs .title { grid-column: 2 / 12; }
+.jobs .row__meta { grid-column: 2 / 12; display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-16); color: var(--ink-soft); }
+.jobs .icon { grid-column: 12; grid-row: 1 / 3; place-self: center end; font-size: 24px; transition: translate var(--dur) var(--ease-out); }
+.jobs a:is(:hover, :focus-visible) .icon { translate: 8px 0; }
+@media (hover: hover) { .jobs:has(a:hover) a:not(:hover), .jobs:has(a:hover) a:not(:hover) * { color: var(--ink-dim); } }
+@media (max-width: 809px) { .row { padding: var(--sp-24) 0; } .row__n { grid-column: 1 / 4; } .jobs :is(.title, .row__meta) { grid-column: 1 / 12; } .jobs .icon { grid-row: 2; } }
+.talento .carousel { margin: var(--sec) 0 0; }
+
+/* ---- Oferta ---------------------------------------------------------------- */
+.job { padding: 0 var(--pad); }
+.job__title { width: min(100%, 13em); margin-inline: auto; padding: calc(var(--nav-h) + clamp(32px, 7svh, 96px)) 0 var(--sec-s); font-family: var(--font-display); font-size: var(--fs-section); line-height: 1; letter-spacing: var(--track-serif); text-align: center; text-wrap: balance; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 0 var(--sp-8); padding: var(--sp-12) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-ui); color: var(--ink-soft); }
+.crumbs a { color: var(--ink); text-underline-offset: 4px; }
+.crumbs li + li::before { content: "/"; margin-right: var(--sp-8); color: var(--ink-soft); }
+.job__body { width: var(--w-read); margin: var(--sec-s) auto 0; font-size: var(--fs-text); line-height: 1.45; text-wrap: pretty; }
+.job__body p + p { margin-top: 1em; }
+.job__body h2 { margin: 1.8em 0 0.8em; }
+.job__body ul { padding-left: 1.2em; list-style: disc; }
+.job__body li + li { margin-top: 0.35em; }
+.job__apply { margin-top: var(--sp-64); }
+.job__apply p { margin-top: var(--sp-16); font-size: var(--fs-small); color: var(--ink-soft); }
+.legal { width: var(--w-read); margin-inline: auto; font-size: var(--fs-small); line-height: 1.5; }
+.legal dl > div { display: grid; grid-template-columns: 9em 1fr; gap: 0 var(--sp-16); margin-bottom: var(--sp-8); }
+.legal dt { font-weight: 500; }
+.legal :is(dd, p) { color: var(--ink-soft); }
+@media (max-width: 809px) { .legal dl > div { grid-template-columns: 1fr; } }
+}
