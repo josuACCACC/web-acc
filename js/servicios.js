@@ -22,6 +22,39 @@
     clearTimeout(timer);
     if (live && !hovered && !open && !reduced) timer = setTimeout(() => { idle = (idle + 1) % items.length; show(); }, 3200);
   };
+  /* En pantallas estrechas no hay marco: la píldora va dentro de su servicio */
+  const narrow = matchMedia('(max-width: 1023px)');
+  items.forEach((it, i) => {
+    const clip = document.createElement('div'), v = videos[i].cloneNode(true);
+    clip.className = 'media svc__clip';
+    clip.setAttribute('aria-hidden', 'true');
+    v.muted = true;
+    clip.append(v);
+    /* Solo se descarga y se mueve la del servicio abierto y a la vista */
+    let near = false;
+    const play = () => { if (near && it.open && !reduced) v.play().catch(() => {}); else v.pause(); };
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; play(); }, { rootMargin: '100px 0px' }).observe(clip);
+    it.addEventListener('toggle', play);
+    it.querySelector('.acc__body').prepend(clip);
+    /* Al cerrarse el servicio de arriba, el pulsado no se mueve de su sitio */
+    it.querySelector('summary').addEventListener('click', e => {
+      if (!narrow.matches || it.open) return;
+      const s = e.currentTarget, y = s.getBoundingClientRect().top, t0 = performance.now();
+      let stop = false;
+      const end = () => { stop = true; };
+      ['touchstart', 'wheel'].forEach(n => addEventListener(n, end, { once: true, passive: true }));
+      const hold = () => {
+        const d = s.getBoundingClientRect().top - y;
+        if (stop) return;
+        if (Math.abs(d) > 1) scrollTo({ top: scrollY + d, behavior: 'instant' });
+        if (performance.now() - t0 < 900) requestAnimationFrame(hold);
+      };
+      requestAnimationFrame(hold);
+    });
+  });
+  /* El primero sale abierto, para que se vea una píldora nada más llegar */
+  if (narrow.matches && !location.hash && !items.some(i => i.open)) items[0].open = true;
+
   items.forEach(it => {
     it.addEventListener('toggle', show);
     if (canHover) {

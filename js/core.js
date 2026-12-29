@@ -34,6 +34,12 @@
     scope.querySelectorAll('video[data-loop]').forEach(v => videoIO.observe(v));
   };
 
+  /* Con el ahorro de batería el móvil no arranca vídeos solo: lo hace al primer toque */
+  if (!reduced) addEventListener('touchend', () => document.querySelectorAll('video[data-loop], .acc__item[open] .svc__clip video').forEach(v => {
+    const r = v.getBoundingClientRect();
+    if (v.paused && r.height && r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {});
+  }), { passive: true });
+
   window.acc = {
     reduced, canHover, lenis, observe,
     onTick: fn => ticks.push(fn),
