@@ -22,7 +22,7 @@
     clearTimeout(timer);
     if (live && !hovered && !open && !reduced) timer = setTimeout(() => { idle = (idle + 1) % items.length; show(); }, 3200);
   };
-  /* En pantallas estrechas no hay marco: cada píldora va bajo el nombre de su servicio */
+  /* En pantallas estrechas no hay marco: la píldora va dentro de su servicio, plegada con él */
   const narrow = matchMedia('(max-width: 1023px)');
   items.forEach((it, i) => {
     const clip = document.createElement('div'), v = videos[i].cloneNode(true);
@@ -30,15 +30,17 @@
     clip.setAttribute('aria-hidden', 'true');
     v.muted = true;
     clip.append(v);
-    /* Arranca sola al acercarse a la pantalla y se para al salir */
+    /* Arranca sola al abrir su servicio; se para al cerrarlo o al salir de la pantalla */
     let near = false;
-    const play = () => { if (near && !reduced) v.play().catch(() => {}); else v.pause(); };
+    const play = () => { if (near && it.open && !reduced) v.play().catch(() => {}); else v.pause(); };
     new IntersectionObserver(([e]) => { near = e.isIntersecting; play(); }, { rootMargin: '250px 0px' }).observe(clip);
-    v.addEventListener('canplay', play);
-    it.querySelector('summary').append(clip);
+    it.addEventListener('toggle', () => { if (it.open && narrow.matches && !reduced) v.play().catch(() => {}); else v.pause(); });
+    it.querySelector('.acc__body').prepend(clip);
     /* Al cerrarse el servicio de arriba, el pulsado no se mueve de su sitio */
     it.querySelector('summary').addEventListener('click', e => {
       if (!narrow.matches || it.open) return;
+      /* Dentro del propio toque: así arranca también con el ahorro de batería */
+      if (!reduced) v.play().catch(() => {});
       const s = e.currentTarget, y = s.getBoundingClientRect().top, t0 = performance.now();
       let stop = false;
       const end = () => { stop = true; };

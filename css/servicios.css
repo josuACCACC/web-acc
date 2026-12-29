@@ -15,8 +15,8 @@
 @media (max-width: 1023px) {
   .svc .acc { grid-column: 1 / -1; }
   .svc__frame { display: none; }
-  /* Sin sitio para el marco, cada servicio lleva su píldora debajo del nombre, siempre a la vista */
-  .svc__clip { --ratio: 4 / 5; display: block; grid-column: 1 / -1; width: 100%; max-width: 520px; margin-top: clamp(16px, 1.6vw, 26px); }
+  /* Sin sitio para el marco, cada servicio enseña su píldora al abrirse */
+  .svc__clip { --ratio: 4 / 5; display: block; max-width: 520px; margin-bottom: var(--sp-32); }
 }
 
 /* Página de un servicio: dos mitades */
