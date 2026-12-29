@@ -22,7 +22,7 @@
     clearTimeout(timer);
     if (live && !hovered && !open && !reduced) timer = setTimeout(() => { idle = (idle + 1) % items.length; show(); }, 3200);
   };
-  /* En pantallas estrechas no hay marco: la píldora va dentro de su servicio */
+  /* En pantallas estrechas no hay marco: cada píldora va bajo el nombre de su servicio */
   const narrow = matchMedia('(max-width: 1023px)');
   items.forEach((it, i) => {
     const clip = document.createElement('div'), v = videos[i].cloneNode(true);
@@ -30,12 +30,12 @@
     clip.setAttribute('aria-hidden', 'true');
     v.muted = true;
     clip.append(v);
-    /* Solo se descarga y se mueve la del servicio abierto y a la vista */
+    /* Arranca sola al acercarse a la pantalla y se para al salir */
     let near = false;
-    const play = () => { if (near && it.open && !reduced) v.play().catch(() => {}); else v.pause(); };
-    new IntersectionObserver(([e]) => { near = e.isIntersecting; play(); }, { rootMargin: '100px 0px' }).observe(clip);
-    it.addEventListener('toggle', play);
-    it.querySelector('.acc__body').prepend(clip);
+    const play = () => { if (near && !reduced) v.play().catch(() => {}); else v.pause(); };
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; play(); }, { rootMargin: '250px 0px' }).observe(clip);
+    v.addEventListener('canplay', play);
+    it.querySelector('summary').append(clip);
     /* Al cerrarse el servicio de arriba, el pulsado no se mueve de su sitio */
     it.querySelector('summary').addEventListener('click', e => {
       if (!narrow.matches || it.open) return;
@@ -52,9 +52,6 @@
       requestAnimationFrame(hold);
     });
   });
-  /* El primero sale abierto, para que se vea una píldora nada más llegar */
-  if (narrow.matches && !location.hash && !items.some(i => i.open)) items[0].open = true;
-
   items.forEach(it => {
     it.addEventListener('toggle', show);
     if (canHover) {
